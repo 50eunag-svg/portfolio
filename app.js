@@ -1,0 +1,60 @@
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=s=>/^(https?:\/\/|assets\/)/.test(s||"")?esc(s):"";
+const tags=p=>p.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join("");
+const detailURL=p=>"project.html?id="+encodeURIComponent(p.id);
+const topbar=()=>`<header class="topbar"><nav class="wrap nav"><a class="brand" href="index.html"><span class="brandmark">YE</span><span>오영은<span class="brand-sub"> / Portfolio</span></span></a><div class="navlinks"><a href="index.html#projects">프로젝트</a><a href="index.html#experience">경력</a><a href="index.html#about">소개</a><a class="button dark small" href="print.html">PDF 저장 ↗</a></div></nav></header>`;
+const footer=()=>`<footer class="wrap footer"><span>© ${esc(PROFILE.name)} · Portfolio</span><a href="index.html">처음으로 ↑</a></footer>`;
+const bars=(items,max)=>`<div class="bars">${items.map(([label,val,display])=>`<div class="barrow"><span>${esc(label)}</span><div class="bartrack"><div style="width:${val/max*100}%"></div></div><b>${esc(display)}</b></div>`).join("")}</div>`;
+function visual(p){
+ if(safeUrl(p.image))return `<div class="visual photo"><img src="${safeUrl(p.image)}" alt="${esc(p.title)} 결과물" loading="eager"></div>`;
+ const v={
+ map:`<div class="mapflow"><div class="mapnode"><b>CSV</b><small>공공데이터</small></div><span>→</span><div class="mapnode"><b>CMS</b><small>주소·좌표</small></div><span>→</span><div class="mapnode"><b>MAP</b><small>지도 서비스</small></div></div><div class="visualnote">서비스 구현 흐름 · 실제 화면 아님</div>`,
+ carbon:`<div class="charthead"><span>추정 배출 회피량</span><b>61.263 <small>kg CO₂e</small></b></div>${bars([["쇼핑백",22.143,"22.143"],["우산",39.12,"39.120"]],40)}<div class="visualnote">품목별 추정치 · 2026.10.13</div>`,
+ survey:`<div class="charthead"><span>전반적 만족도</span><b>91.5<small>%</small></b></div><div class="stack" aria-label="매우 만족 265건, 만족 121건, 기타 36건"><i style="width:62.8%"></i><i style="width:28.7%"></i><i style="width:8.5%"></i></div><div class="legend"><span>● 매우 만족 265</span><span>● 만족 121</span><span>● 기타 36</span></div><div class="visualnote">응답 422건 기준</div>`,
+ intern:`<div class="charthead"><span>운영 경험</span><b>7<small>개 동아리</small></b></div><div class="mapflow"><div class="mapnode">일정 조율</div><span>→</span><div class="mapnode">현장 운영</div><span>→</span><div class="mapnode">성과 분석</div></div>`,
+ semi:`<div class="charthead"><span>Vth 편차 폭</span><b>1.8<small>배</small></b></div>${bars([["허용 기준",0.05,"±0.05V"],["이상 사례",0.09,"±0.09V"]],0.1)}<div class="visualnote">교육 과제 측정 사례 · 편차 폭 비교</div>`,
+ alloy:`<div class="charthead"><span>동시 목표 물성</span><b>RF</b></div><div class="targetpair"><div><b>>450</b><small>UTS · MPa</small></div><div><b>>10.04</b><small>El · %</small></div></div><div class="visualnote">설계 목표 · 달성 실적 아님</div>`,
+ oil:`<div class="charthead"><span>평균 접촉각</span><b>108.11<small>°</small></b></div><div class="mapflow"><div class="mapnode">딥코팅</div><span>→</span><div class="mapnode">열압착</div><span>→</span><div class="mapnode">성능 평가</div></div><div class="visualnote">팀 최종 보고서 · 시험 결과</div>`,
+ bandage:`<div class="charthead"><span>포장 구조 제안</span><b>1 : 2</b></div><div class="liner"><div class="strip"><span></span></div><div class="strip"><span></span></div></div><div class="visualnote">PVA liner 개념도 · 실제 시제품 아님</div>`
+ };
+ return `<div class="visual ${esc(p.color)}">${v[p.visual]||""}</div>`;
+}
+const links=p=>p.links?.length?`<div class="links">${p.links.map(l=>safeUrl(l.url)?`<a class="button primary" href="${safeUrl(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`:`<span class="missing-link">${esc(l.label)} · URL 추가 예정</span>`).join("")}</div>`:"";
+const card=p=>`<article class="project-card" data-category="${esc(p.category)}"><a class="cardlink" href="${detailURL(p)}">${visual(p)}<div class="cardbody"><span class="category">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p class="subtitle">${esc(p.subtitle)}</p><p>${esc(p.desc)}</p><div class="tags">${tags(p)}</div><div class="cardbottom">프로젝트 자세히 보기 <span>↗</span></div></div></a></article>`;
+const bio=()=>`<div class="bio"><h2>소개 및 보유 기술</h2><p>${esc(PROFILE.education)}</p><div class="tags">${PROFILE.skills.concat(PROFILE.certificates).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>${PROFILE.email?`<p>이메일: ${esc(PROFILE.email)}</p>`:""}${safeUrl(PROFILE.github)?`<p><a href="${safeUrl(PROFILE.github)}">GitHub ↗</a></p>`:""}</div>`;
+function home(){
+ $("#app").innerHTML=topbar()+`<main class="wrap"><section class="hero"><div><div class="eyebrow">오영은 · DATA & ENGINEERING</div><h1>${esc(PROFILE.headline).replace("문제를 해결합니다.","<br>문제를 <em>해결합니다.</em>")}</h1><p>${esc(PROFILE.intro)}</p><div class="actions"><a class="button primary" href="#projects">프로젝트 보기 ↓</a><a class="button outline" href="print.html">제출용 PDF 만들기</a></div></div><aside class="heropanel"><div class="paneltitle">프로젝트 하이라이트</div><div class="highlight"><strong>61.263 <small>kg CO₂e</small></strong><span>자원순환 생산 배출 회피량 추정</span></div><div class="highlight"><strong>91.5<small>%</small></strong><span>환경교육 전반 만족 이상 응답 비율</span></div><div class="highlight"><strong>1.8<small>배</small></strong><span>반도체 교육 과제 Vth 편차 폭 비교</span></div></aside></section><section id="projects" class="section"><div class="sectionheading"><div><h2>프로젝트</h2><p>데이터 분석 · 서비스 기획 · 공학적 문제 해결</p></div><span id="count" class="muted">${PROJECTS.length}개 프로젝트</span></div><div class="filters" aria-label="프로젝트 분류">${["전체",...new Set(PROJECTS.map(p=>p.category))].map((c,i)=>`<button class="filter ${i===0?"active":""}" aria-pressed="${i===0}" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="project-grid">${PROJECTS.map(card).join("")}</div></section><section class="section experience" id="experience"><div><span class="category">WORK EXPERIENCE</span><h2>은평구청 기후환경과</h2><p>환경교육센터 행정인턴 · 2026.05–2026.10</p></div><div><p>교육 운영, 관계자 및 일정 조율, 만족도 데이터 집계, 자원순환 사업 성과 분석.</p><a class="textlink" href="project.html?id=intern">실무 경험 자세히 보기 ↗</a></div></section><section class="section" id="about">${bio()}</section></main>`+footer();
+ document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".filter").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b)});
+  let n=0; document.querySelectorAll(".project-card").forEach(c=>{c.hidden=b.dataset.filter!=="전체"&&c.dataset.category!==b.dataset.filter;if(!c.hidden)n++});$("#count").textContent=n+"개 프로젝트";
+ });
+}
+const list=items=>`<ol class="steps">${items.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;
+const block=(title,body)=>`<section class="detailblock"><h3>${title}</h3><p>${esc(body)}</p></section>`;
+function gallery(p){return p.gallery?.length?`<section class="gallery"><h3>프로젝트 증빙 자료</h3>${p.gallery.map(g=>`<figure><img src="${safeUrl(g.image)}" alt="${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</section>`:""};
+function contents(p,printing=false){
+ return `<div class="detailtitle"><span class="category">${esc(p.category)}</span><h1>${esc(p.title)}</h1><p class="subtitle">${esc(p.subtitle)}</p><p>${esc(p.desc)}</p><div class="tags">${tags(p)}</div></div><div class="detailvisual">${visual(p)}</div>${links(p)}${printing?"":gallery(p)}<div class="detailgrid">${block("문제 정의",p.problem)}${block("본인 역할",p.role)}</div><section class="detailblock"><h3>수행 과정</h3>${list(p.steps)}</section><div class="detailgrid">${block("결과 및 성과",p.result)}${block("한계 및 개선 방향",p.next)}</div><p class="source"><b>참고 자료</b> · ${esc(p.source)}</p>${!printing||document.body.dataset.page==="print"?`<section class="evidence"><h3>추가할 자료</h3><p>${esc(p.missing)}</p></section>`:""}`;
+}
+function detail(){
+ const p=PROJECTS.find(x=>x.id===new URLSearchParams(location.search).get("id"));
+ if(!p){$("#app").innerHTML=topbar()+'<main class="wrap section"><h1>프로젝트를 찾을 수 없습니다.</h1><a href="index.html">프로젝트 목록으로</a></main>';return}
+ document.title=p.title+" | "+PROFILE.name;
+ const i=PROJECTS.indexOf(p);
+ $("#app").innerHTML=topbar()+`<main class="wrap detail"><div class="detailnav"><a href="index.html#projects">← 프로젝트 목록</a><button class="button outline small" id="print-one">이 프로젝트 인쇄</button></div><article class="case">${contents(p)}</article><div class="detailnav"><a href="${detailURL(PROJECTS[(i+PROJECTS.length-1)%PROJECTS.length])}">← 이전 프로젝트</a><a href="${detailURL(PROJECTS[(i+1)%PROJECTS.length])}">다음 프로젝트 →</a></div></main>`+footer();
+ $("#print-one").onclick=()=>print();
+}
+function printable(){
+ $("#app").innerHTML=topbar()+`<main class="wrap printmain"><div class="printcontrols"><a href="index.html">← 홈으로</a><h2>제출용 PDF 구성</h2><p>포함할 프로젝트를 선택하고 저장 버튼을 누르세요. 인쇄 창에서 PDF로 저장, A4, 머리글 및 바닥글 해제를 권장합니다.</p><div id="checks">${PROJECTS.map(p=>`<label><input type="checkbox" value="${p.id}" checked> ${esc(p.title)}</label>`).join("")}</div><div class="actions"><button class="button outline" id="all">전체 선택</button><button class="button outline" id="data-only">데이터·서비스 위주</button><button class="button outline" id="eng-only">공학·품질 위주</button><button class="button primary" id="save">PDF 저장 / 인쇄</button></div></div><div id="sheets"></div></main>`;
+ const checks=()=>[...document.querySelectorAll("#checks input")];
+ function update(){
+ const selected=PROJECTS.filter(p=>checks().some(c=>c.checked&&c.value===p.id));
+ $("#sheets").innerHTML=`<section class="sheet cover"><div class="eyebrow">DATA & ENGINEERING PORTFOLIO</div><h1>${esc(PROFILE.name)}</h1><h2>${esc(PROFILE.headline)}</h2><p>${esc(PROFILE.intro)}</p>${bio()}<div class="coverlist"><h3>프로젝트 목록</h3>${selected.map(p=>`<div><span>${esc(p.category)}</span><b>${esc(p.title)}</b></div>`).join("")||"<p>선택된 프로젝트가 없습니다.</p>"}</div></section>`+selected.map(p=>`<article class="sheet case">${contents(p,true)}</article>`).join("");
+ }
+ checks().forEach(c=>c.onchange=update);
+ $("#all").onclick=()=>{checks().forEach(c=>c.checked=true);update()};
+ $("#data-only").onclick=()=>{checks().forEach(c=>c.checked=PROJECTS.find(p=>p.id===c.value).category!=="공학·품질");update()};
+ $("#eng-only").onclick=()=>{checks().forEach(c=>c.checked=["semiconductor","alloy","oil","bandage"].includes(c.value));update()};
+ $("#save").onclick=()=>print();update();
+}
+({home,detail,print:printable}[document.body.dataset.page]||home)();
