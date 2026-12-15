@@ -7,6 +7,7 @@ const topbar=()=>`<header class="topbar"><nav class="wrap nav"><a class="brand" 
 const footer=()=>`<footer class="wrap footer"><span>© ${esc(PROFILE.name)} · Portfolio</span><a href="index.html">처음으로 ↑</a></footer>`;
 const bars=(items,max)=>`<div class="bars">${items.map(([label,val,display])=>`<div class="barrow"><span>${esc(label)}</span><div class="bartrack"><div style="width:${val/max*100}%"></div></div><b>${esc(display)}</b></div>`).join("")}</div>`;
 function visual(p){
+ if(p.artwork)return `<div class="visual station-preview"><img src="${safeUrl(p.artwork.poster)}" alt="환경을 다시 쓰다 수거 안내 포스터"><img src="${safeUrl(p.artwork.logo)}" alt="가치더하기 스테이션 로고"></div>`;
  if(safeUrl(p.image))return `<div class="visual photo"><img src="${safeUrl(p.image)}" alt="${esc(p.title)} 결과물" loading="eager"></div>`;
  const v={
  map:`<div class="mapflow"><div class="mapnode"><b>CSV</b><small>공공데이터</small></div><span>→</span><div class="mapnode"><b>CMS</b><small>주소·좌표</small></div><span>→</span><div class="mapnode"><b>MAP</b><small>지도 서비스</small></div></div><div class="visualnote">서비스 구현 흐름</div>`,
@@ -33,8 +34,9 @@ function home(){
 const list=items=>`<ol class="steps">${items.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;
 const block=(title,body)=>`<section class="detailblock"><h3>${title}</h3><p>${esc(body)}</p></section>`;
 function gallery(p){return p.gallery?.length?`<section class="gallery"><h3>프로젝트 자료</h3>${p.gallery.map(g=>`<figure><img src="${safeUrl(g.image)}" alt="${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</section>`:""};
+function stationEvidence(p){return `<section class="station-evidence"><figure class="station-poster"><img src="${safeUrl(p.artwork.poster)}" alt="환경을 다시 쓰다 — 우산과 쇼핑백 수거 포스터"><figcaption>미리캔버스로 제작한 주민 참여 안내 포스터</figcaption></figure><aside class="station-side"><figure><img src="${safeUrl(p.artwork.logo)}" alt="가치더하기 스테이션 로고"><figcaption>생성형 AI를 활용한 로고 제작</figcaption></figure><div class="station-results"><strong>61.263 <small>kg CO₂e</small></strong><p>제품 생산 배출 회피량 추정</p>${bars([["쇼핑백",22.143,"22.143"],["우산",39.12,"39.120"]],40)}<span>2026.10.13 기준 · 신제품 1:1 대체 가정</span></div></aside></section>`;}
 function contents(p,printing=false){
- return `<div class="detailtitle"><span class="category">${esc(p.category)}</span><h1>${esc(p.title)}</h1><p class="subtitle">${esc(p.subtitle)}</p><div class="tags">${tags(p)}</div></div><div class="detail-summary"><div class="metric-inline"><strong>${esc(p.metric)}</strong><small>${esc(p.metricLabel)}</small></div><div class="detailvisual">${visual(p)}</div></div>${links(p)}<div class="project-story">${block("프로젝트 개요",p.problem)}${block("나의 주요 역할",p.role)}<section class="detailblock"><h3>수행 과정</h3>${list(p.steps)}</section><section class="detailblock result"><h3>성과</h3><p>${esc(p.result)}</p></section>${p.economics?block("경제적 가치",p.economics):""}</div>${printing?"":gallery(p)}`;
+ return `<div class="detailtitle"><span class="category">${esc(p.category)}</span><h1>${esc(p.title)}</h1><p class="subtitle">${esc(p.subtitle)}</p><div class="tags">${tags(p)}</div></div>${p.artwork?stationEvidence(p):`<div class="detail-summary"><div class="metric-inline"><strong>${esc(p.metric)}</strong><small>${esc(p.metricLabel)}</small></div><div class="detailvisual">${visual(p)}</div></div>`}${links(p)}<div class="project-story">${block("프로젝트 개요",p.problem)}${block("나의 주요 역할",p.role)}<section class="detailblock"><h3>수행 과정</h3>${list(p.steps)}</section><section class="detailblock result"><h3>성과</h3><p>${esc(p.result)}</p></section>${p.economics?block("경제적 가치",p.economics):""}</div>${printing?"":gallery(p)}`;
 }
 function detail(){
  const p=PROJECTS.find(x=>x.id===new URLSearchParams(location.search).get("id"));
