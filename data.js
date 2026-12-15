@@ -5,20 +5,37 @@ const PROFILE = {
   "intro": "은평구 환경교육센터에서 주민 교육을 기획하고 만족도와 자원순환 실적을 분석. 공공데이터를 활용한 Trashmap 제작과 소재 실험 및 데이터 분석 프로젝트 수행.",
   "education": "국민대학교 신소재공학부 · 2027년 2월 졸업 예정",
   "skills": [
-    "Excel · Minitab · Python 기초",
-    "OA 도구 상: 한글 · Word · Excel · PowerPoint",
-    "Wix CMS · Base44 · CSV",
-    "미리캔버스: 동영상 및 환경페스티벌 포스터 제작",
-    "TCAD · ImageJ"
+    {
+      "label": "데이터 분석",
+      "value": "Excel · Minitab · Python 기초"
+    },
+    {
+      "label": "OA 도구",
+      "value": "한글 · Word · Excel · PowerPoint (상)"
+    },
+    {
+      "label": "서비스 기획·구현",
+      "value": "Wix CMS · Base44 · CSV"
+    },
+    {
+      "label": "콘텐츠 제작",
+      "value": "미리캔버스 · 동영상 및 포스터 제작"
+    },
+    {
+      "label": "실험·분석 도구",
+      "value": "TCAD · ImageJ"
+    }
   ],
   "certificates": [
     "Six Sigma Black Belt",
     "Microsoft Azure AI-900",
-    "ADsP (데이터분석 준전문가)",
-    "TOEIC Speaking IH (150점)"
+    "ADsP (데이터분석 준전문가)"
   ],
   "email": "50eunag@gmail.com",
-  "github": "https://github.com/50eunag-svg/portfolio"
+  "github": "https://github.com/50eunag-svg/portfolio",
+  "languages": [
+    "TOEIC Speaking IH (150점)"
+  ]
 };
 const PROJECTS = [
   {
