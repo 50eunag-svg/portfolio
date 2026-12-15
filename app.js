@@ -8,7 +8,7 @@ const footer=()=>`<footer class="wrap footer"><span>© ${esc(PROFILE.name)} · P
 const bars=(items,max)=>`<div class="bars">${items.map(([label,val,display])=>`<div class="barrow"><span>${esc(label)}</span><div class="bartrack"><div style="width:${val/max*100}%"></div></div><b>${esc(display)}</b></div>`).join("")}</div>`;
 function visual(p){
  if(p.artwork)return `<div class="visual station-preview"><img src="${safeUrl(p.artwork.poster)}" alt="환경을 다시 쓰다 수거 안내 포스터"><img src="${safeUrl(p.artwork.logo)}" alt="가치더하기 스테이션 로고"></div>`;
- if(p.id==="bandage")return `<div class="visual photo bandage-image"><img src="${safeUrl(p.image)}" alt="반창고 크기: 본체 72 × 19 mm, 흡수 패드 26 × 14 mm" loading="eager"></div>`;
+ if(p.id==="bandage")return `<div class="visual photo bandage-image"><figure><img src="${safeUrl(p.image)}" alt="반창고 설계 치수" loading="eager"><figcaption>제품 치수</figcaption></figure><figure><img src="assets/bandage-pva.webp" alt="PVA 이형지와 반창고 결합 구조" loading="eager"><figcaption>PVA 이형지 구조</figcaption></figure><figure><img src="assets/bandage-liner.webp" alt="한 장의 PVA 이형지에 반창고 두 개를 붙인 단면 구조" loading="eager"><figcaption>이형지 공유 단면</figcaption></figure></div>`;
  if(safeUrl(p.image))return `<div class="visual photo"><img src="${safeUrl(p.image)}" alt="${esc(p.title)} 결과물" loading="eager"></div>`;
  const v={
  map:`<div class="mapflow"><div class="mapnode"><b>CSV</b><small>공공데이터</small></div><span>→</span><div class="mapnode"><b>CMS</b><small>주소·좌표</small></div><span>→</span><div class="mapnode"><b>MAP</b><small>지도 서비스</small></div></div><div class="visualnote">서비스 구현 흐름</div>`,
