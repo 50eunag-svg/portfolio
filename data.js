@@ -197,7 +197,7 @@ const PROJECTS = [
   {
     "id": "oil",
     "category": "문제 해결",
-    "title": "친환경 오일흡착제 개발",
+    "title": "해양을 지키는 친환경 오일 흡착제 개발",
     "subtitle": "캡스톤 디자인",
     "desc": "코팅 조건별 흡유율과 재사용 특성을 비교하고 경제성 검토.",
     "tools": [
@@ -251,11 +251,11 @@ const PROJECTS = [
       "알지네이트 섬유 및 접착제 제조·제품 공정 설계"
     ],
     "result": "반창고당 이형지 사용량 50% 절감 구조 설계. 팀 소재비 추정 3.11원/개(본체 0.55원, 흡수패드 1.22원, 접착제 0.67원, 이형지 0.67원). 포장지·접착제 5.79원 및 조립·전기료 1.19원을 포함한 산정 비용 10.09원/개.",
-    "image": "assets/bandage2.jpg",
+    "image": "assets/bandage-dimensions.webp",
     "gallery": [
       {
-        "image": "assets/bandage.jpg",
-        "caption": "팀 발표자료: release liner 공유 구조 제안"
+        "image": "assets/bandage2.jpg",
+        "caption": "팀 발표자료: 반창고 구성 소재 및 제품 구조"
       }
     ]
   }
