@@ -247,7 +247,7 @@ const PROJECTS = [
   {
     "id": "bandage",
     "category": "문제 해결",
-    "title": "생분해성 반창고 설계",
+    "title": "Degradable Seaweed Band (생분해성 반창고 설계)",
     "subtitle": "공학설계 · 소재 및 생산공정 설계",
     "desc": "생분해성 소재와 이형지 공유 구조를 설계하고 원가 검토.",
     "tools": [
