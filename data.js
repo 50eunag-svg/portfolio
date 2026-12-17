@@ -279,7 +279,7 @@ const PROJECTS = [
       "에탄올 세척 여부에 따른 반복 재사용 성능 비교"
     ],
     "result": "팀 최적 조건(5wt%, 70℃)에서 흡유율 728%, 평균 접촉각 108.11°. 초기부터 3차까지 흡유율 728 → 517 → 436 → 405%, 3차 재사용 시 초기 성능 대비 55.6% 유지. 2·3차는 직전 성능 대비 80% 이상 유지. 9일간 시편 질량 약 6% 감소.",
-    "image": "assets/oiltest.jpg",
+    "image": "assets/oil-adsorbent-sample.webp",
     "gallery": [
       {
         "image": "assets/oilproc.jpg",
