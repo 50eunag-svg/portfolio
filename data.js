@@ -24,6 +24,10 @@ const PROFILE = {
     {
       "label": "실험·분석 도구",
       "value": "TCAD · ImageJ"
+    },
+    {
+      "label": "웹 기술 이해",
+      "value": "JavaScript · React · JSX · CSS · JSONC (Base44 생성 코드 확인 경험)"
     }
   ],
   "certificates": [
@@ -48,7 +52,10 @@ const PROJECTS = [
       "Wix CMS",
       "Base44",
       "CSV",
-      "지오코딩"
+      "지오코딩",
+      "JavaScript · React (AI 생성 코드)",
+      "CSS · Tailwind CSS",
+      "JSONC"
     ],
     "metric": "290개",
     "metricLabel": "Base44 화면에 표시된 목록 항목",
@@ -59,7 +66,8 @@ const PROJECTS = [
       "종로구 쓰레기통 위치 공공데이터 확보 및 CSV 구조 정리",
       "주소 정보를 지도에 적용하기 위한 좌표 변환·검증",
       "Wix CMS 기반 데이터 관리 및 지도 연결 시도",
-      "Base44를 이용해 지도·마커·유형 필터 기능 구현"
+      "Base44를 이용해 지도·마커·유형 필터 기능 구현",
+      "Base44 생성 프로젝트의 파일 구조 및 package.json을 확인해 JavaScript·React·JSX·CSS 기반 구성과 데이터 엔티티 정의를 파악."
     ],
     "result": "Wix CMS에 364개 데이터 등록. Base44에서는 290개 목록 항목과 지도 클러스터, 주소 검색, 유형 필터, 거리순 정렬 메뉴 구현(각 화면의 집계 기준).",
     "links": [
@@ -77,6 +85,24 @@ const PROJECTS = [
       {
         "image": "assets/wixcms.jpg",
         "caption": "Wix CMS trashbins 컬렉션: 364개 아이템 (캡처 기준)"
+      }
+    ],
+    "techStack": [
+      {
+        "title": "직접 활용",
+        "body": "Wix Editor, Wix CMS, Base44, CSV, 지오코딩 — 화면 구성, 데이터 등록 및 지도 연동, 기능 검증."
+      },
+      {
+        "title": "Base44 생성 코드 및 개발 환경",
+        "body": "JavaScript, JSX, React 19, CSS, Tailwind CSS 3, Vite, JSON·JSONC. 직접 코딩 숙련도가 아닌 AI 기반 구현 프로젝트의 기술 구성."
+      },
+      {
+        "title": "데이터 및 지도 관련 의존성",
+        "body": "Base44 SDK, TanStack Query·Router·Start, React Leaflet, MapLibre GL. package.json 등록 확인 기준이며 실제 기능별 호출 여부는 미검증."
+      },
+      {
+        "title": "데이터 구조",
+        "body": "TrashBin, BinReport, User 엔티티 정의 파일 확인. TrashBin의 관리번호 및 자치구 입력 항목과 enum 제약 확인."
       }
     ]
   },
