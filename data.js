@@ -150,7 +150,7 @@ const PROJECTS = [
             "body": "초등학교, 유치원, 장애인·노인복지관 대상 교육 준비와 체험활동 진행 보조(이끼 테라리움, 태양광 발전 키트, 모기 퇴치 가랜드 등). 환경의 날·환경페스타 체험 부스 운영, 미리캔버스로 포스터·현수막·배너 및 홍보 영상 제작."
           }
         ],
-        "image": "assets/eunpyeong-environment-day.webp",
+        "image": "assets/eunpyeong-environment-day-hd.webp",
         "imageCaption": "직접 제작한 2026 은평 환경한마당 행사 포스터",
         "links": []
       },
