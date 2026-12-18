@@ -31,6 +31,7 @@ const PROFILE = {
     }
   ],
   "certificates": [
+    "산업안전기사",
     "Six Sigma Black Belt",
     "Microsoft Azure AI-900",
     "ADsP (데이터분석 준전문가)"
