@@ -7,7 +7,7 @@ const PROFILE = {
   "skills": [
     {
       "label": "데이터 분석",
-      "value": "Excel · Minitab · Python 기초"
+      "value": "Excel · Minitab · Python"
     },
     {
       "label": "OA 도구",
